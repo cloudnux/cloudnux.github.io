@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examples - CloudNux</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        .nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav a:hover, .nav a.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .content {
+            padding: 2rem 0;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .section {
+            margin-bottom: 3rem;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .section h3 {
+            color: #4a5568;
+            margin: 2rem 0 1rem 0;
+        }
+        
+        .example-card {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .example-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .example-title {
+            color: #667eea;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .difficulty {
+            margin-left: auto;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .difficulty.beginner {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+        
+        .difficulty.intermediate {
+            background: #fed7d7;
+            color: #744210;
+        }
+        
+        .difficulty.advanced {
+            background: #e9d8fd;
+            color: #44337a;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: 'Monaco', 'Menlo', monospace;
+            overflow-x: auto;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 1rem;
+        }
+        
+        .tab {
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .info {
+            background: #ebf8ff;
+            border-left: 4px solid #3182ce;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+        
+        .warning {
+            background: #fff5f5;
+            border-left: 4px solid #e53e3e;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #38a169;
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        function showTab(tabId, element) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = element.parentNode.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected tab content and mark tab as active
+            document.getElementById(tabId).classList.add('active');
+            element.classList.add('active');
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CloudNux Examples</h1>
+            <p>Real-world examples and use cases</p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-container">
+                <a href="index.html">Overview</a>
+                <a href="sdk.html">SDK Documentation</a>
+                <a href="api.html">API Reference</a>
+                <a href="examples.html" class="active">Examples</a>
+                <a href="getting-started.html">Getting Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content">
+            <!-- File Upload Service Example -->
+            <div class="example-card">
+                <div class="example-header">
+                    <div class="example-title">File Upload Service</div>
+                    <div class="difficulty beginner">Beginner</div>
+                </div>
+                <p>A complete file upload service with storage, event notifications, and processing.</p>
+                
+                <ul class="feature-list">
+                    <li>HTTP endpoint for file uploads</li>
+                    <li>Storage service integration</li>
+                    <li>Event-driven file processing</li>
+                    <li>Error handling and validation</li>
+                </ul>
+                
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('upload-service', this)">Service Code</button>
+                    <button class="tab" onclick="showTab('upload-config', this)">Configuration</button>
+                    <button class="tab" onclick="showTab('upload-usage', this)">Usage</button>
+                </div>
+                
+                <div id="upload-service" class="tab-content active">
+                    <div class="code-block">
+import { 
+    useCloudProvider,
+    httpHandler,
+    eventHandler,
+    storage,
+    eventBroker
+} from '@cloudnux/cloud-sdk';
+import { LocalCloudProvider } from '@cloudnux/local-cloud-provider';
+
+// Initialize provider
+useCloudProvider(new LocalCloudProvider({
+    port: 3000,
+    storageDir: './uploads'
+}));
+
+// File upload endpoint
+export const uploadFile = httpHandler(async (context) => {
+    const { request } = context;
+    
+    try {
+        const { filename, data, contentType } = request.body;
+        
+        // Validate input
+        if (!filename || !data) {
+            return {
+                statusCode: 400,
+                body: { error: 'Filename and data are required' }
+            };
+        }
+        
+        // Generate unique filename
+        const timestamp = Date.now();
+        const uniqueFilename = `${timestamp}-${filename}`;
+        
+        // Upload to storage
+        await storage.upload('uploads', uniqueFilename, Buffer.from(data, 'base64'), {
+            contentType,
+            metadata: {
+                originalName: filename,
+                uploadedAt: new Date().toISOString()
+            }
+        });
+        
+        // Send event for processing
+        await eventBroker.sendEvent('file.uploaded', {
+            filename: uniqueFilename,
+            originalName: filename,
+            size: Buffer.from(data, 'base64').length,
+            contentType
+        });
+        
+        return {
+            statusCode: 201,
+            body: {
+                message: 'File uploaded successfully',
+                filename: uniqueFilename,
+                url: `/files/${uniqueFilename}`
+            }
+        };
+        
+    } catch (error) {
+        console.error('Upload error:', error);
+        return {
+            statusCode: 500,
+            body: { error: 'Upload failed' }
+        };
+    }
+});
+
+// File processing handler
+export const processUploadedFile = eventHandler(async (context) => {
+    const { event } = context;
+    
+    if (event.type === 'file.uploaded') {
+        const { filename, contentType } = event.data;
+        
+        try {
+            // Download file for processing
+            const fileData = await storage.download('uploads', filename);
+            
+            // Process based on content type
+            if (contentType?.startsWith('image/')) {
+                // Process image (resize, thumbnail generation, etc.)
+                console.log(`Processing image: ${filename}`);
+                // Add your image processing logic here
+                
+            } else if (contentType === 'application/json') {
+                // Process JSON data
+                const jsonData = JSON.parse(fileData.toString());
+                console.log(`Processing JSON: ${filename}`, jsonData);
+                // Add your JSON processing logic here
+                
+            } else {
+                console.log(`Processing generic file: ${filename}`);
+                // Add generic file processing logic here
+            }
+            
+            // Send completion event
+            await eventBroker.sendEvent('file.processed', {
+                filename,
+                processedAt: new Date().toISOString(),
+                status: 'success'
+            });
+            
+        } catch (error) {
+            console.error(`Processing failed for ${filename}:`, error);
+            
+            await eventBroker.sendEvent('file.processed', {
+                filename,
+                processedAt: new Date().toISOString(),
+                status: 'failed',
+                error: error.message
+            });
+        }
+    }
+    
+    return { processed: true };
+});
+
+// File retrieval endpoint
+export const getFile = httpHandler(async (context) => {
+    const { request } = context;
+    const filename = request.path.split('/').pop();
+    
+    if (!filename) {
+        return {
+            statusCode: 400,
+            body: { error: 'Filename is required' }
+        };
+    }
+    
+    try {
+        const fileData = await storage.download('uploads', filename);
+        
+        return {
+            statusCode: 200,
+            body: fileData,
+            headers: {
+                'Content-Type': 'application/octet-stream',
+                'Content-Disposition': `attachment; filename="${filename}"`
+            }
+        };
+        
+    } catch (error) {
+        return {
+            statusCode: 404,
+            body: { error: 'File not found' }
+        };
+    }
+});
+                    </div>
+                </div>
+                
+                <div id="upload-config" class="tab-content">
+                    <div class="code-block">
+// package.json
+{
+  "name": "file-upload-service",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@cloudnux/cloud-sdk": "^0.2.0",
+    "@cloudnux/local-cloud-provider": "^0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
+  }
+}
+
+// tsconfig.json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "lib": ["ES2022"],
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
+                    </div>
+                </div>
+                
+                <div id="upload-usage" class="tab-content">
+                    <div class="code-block">
+// Client-side usage example (JavaScript)
+async function uploadFile(file) {
+    const reader = new FileReader();
+    
+    reader.onload = async function(e) {
+        const base64Data = e.target.result.split(',')[1];
+        
+        const response = await fetch('/upload', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                filename: file.name,
+                data: base64Data,
+                contentType: file.type
+            })
+        });
+        
+        const result = await response.json();
+        console.log('Upload result:', result);
+    };
+    
+    reader.readAsDataURL(file);
+}
+
+// HTML form example
+/*
+<form id="uploadForm">
+    <input type="file" id="fileInput" accept="*/*">
+    <button type="submit">Upload File</button>
+</form>
+
+<script>
+document.getElementById('uploadForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const file = document.getElementById('fileInput').files[0];
+    if (file) {
+        uploadFile(file);
+    }
+});
+</script>
+*/
+
+// cURL example
+/*
+curl -X POST http://localhost:3000/upload \
+  -H "Content-Type: application/json" \
+  -d '{
+    "filename": "example.txt",
+    "data": "SGVsbG8gV29ybGQ=",
+    "contentType": "text/plain"
+  }'
+*/
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-time Chat Application -->
+            <div class="example-card">
+                <div class="example-header">
+                    <div class="example-title">Real-time Chat Application</div>
+                    <div class="difficulty intermediate">Intermediate</div>
+                </div>
+                <p>A real-time chat application using event-driven architecture with message persistence.</p>
+                
+                <ul class="feature-list">
+                    <li>Real-time messaging with events</li>
+                    <li>Message persistence in storage</li>
+                    <li>User management</li>
+                    <li>Chat room functionality</li>
+                </ul>
+                
+                <div class="code-block">
+import { 
+    useCloudProvider,
+    httpHandler,
+    eventHandler,
+    storage,
+    eventBroker
+} from '@cloudnux/cloud-sdk';
+import { LocalCloudProvider } from '@cloudnux/local-cloud-provider';
+
+useCloudProvider(new LocalCloudProvider());
+
+// Send message endpoint
+export const sendMessage = httpHandler(async (context) => {
+    const { request } = context;
+    const { roomId, userId, username, message } = request.body;
+    
+    if (!roomId || !userId || !message) {
+        return {
+            statusCode: 400,
+            body: { error: 'Room ID, user ID, and message are required' }
+        };
+    }
+    
+    const messageData = {
+        id: `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+        roomId,
+        userId,
+        username,
+        message,
+        timestamp: new Date().toISOString()
+    };
+    
+    try {
+        // Store message
+        await storage.upload(
+            'chat-messages',
+            `${roomId}/${messageData.id}.json`,
+            Buffer.from(JSON.stringify(messageData))
+        );
+        
+        // Broadcast message to room
+        await eventBroker.sendEvent(`chat.message.${roomId}`, messageData);
+        
+        return {
+            statusCode: 201,
+            body: messageData
+        };
+        
+    } catch (error) {
+        return {
+            statusCode: 500,
+            body: { error: 'Failed to send message' }
+        };
+    }
+});
+
+// Get chat history
+export const getChatHistory = httpHandler(async (context) => {
+    const { request } = context;
+    const roomId = request.query.roomId;
+    const limit = parseInt(request.query.limit) || 50;
+    
+    if (!roomId) {
+        return {
+            statusCode: 400,
+            body: { error: 'Room ID is required' }
+        };
+    }
+    
+    try {
+        // List message files
+        const files = await storage.list('chat-messages', {
+            prefix: `${roomId}/`,
+            maxKeys: limit
+        });
+        
+        // Download and parse messages
+        const messages = await Promise.all(
+            files.map(async (file) => {
+                const data = await storage.download('chat-messages', file.key);
+                return JSON.parse(data.toString());
+            })
+        );
+        
+        // Sort by timestamp
+        messages.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+        
+        return {
+            statusCode: 200,
+            body: {
+                roomId,
+                messages,
+                count: messages.length
+            }
+        };
+        
+    } catch (error) {
+        return {
+            statusCode: 500,
+            body: { error: 'Failed to get chat history' }
+        };
+    }
+});
+
+// Message notification handler
+export const notifyMessageReceived = eventHandler(async (context) => {
+    const { event } = context;
+    
+    if (event.type.startsWith('chat.message.')) {
+        const roomId = event.type.split('.').pop();
+        const messageData = event.data;
+        
+        console.log(`New message in room ${roomId}:`, messageData);
+        
+        // Here you could:
+        // - Send push notifications to mobile apps
+        // - Send emails for offline users
+        // - Update user activity logs
+        // - Moderate content
+        
+        // Example: Log user activity
+        const activityData = {
+            userId: messageData.userId,
+            username: messageData.username,
+            action: 'sent_message',
+            roomId: roomId,
+            timestamp: messageData.timestamp
+        };
+        
+        await storage.upload(
+            'user-activity',
+            `${messageData.userId}/${Date.now()}.json`,
+            Buffer.from(JSON.stringify(activityData))
+        );
+    }
+    
+    return { processed: true };
+});
+                </div>
+            </div>
+
+            <!-- Scheduled Data Processing -->
+            <div class="example-card">
+                <div class="example-header">
+                    <div class="example-title">Scheduled Data Processing</div>
+                    <div class="difficulty advanced">Advanced</div>
+                </div>
+                <p>A data processing pipeline that runs on schedule, processes files, and generates reports.</p>
+                
+                <ul class="feature-list">
+                    <li>Cron-based scheduling</li>
+                    <li>Batch file processing</li>
+                    <li>Data transformation</li>
+                    <li>Report generation</li>
+                    <li>Error handling and retry logic</li>
+                </ul>
+                
+                <div class="code-block">
+import { 
+    useCloudProvider,
+    scheduleHandler,
+    eventHandler,
+    storage,
+    eventBroker
+} from '@cloudnux/cloud-sdk';
+import { LocalCloudProvider } from '@cloudnux/local-cloud-provider';
+
+useCloudProvider(new LocalCloudProvider());
+
+// Daily data processing job (runs at 2 AM every day)
+export const dailyDataProcessor = scheduleHandler(async (context) => {
+    const { schedule } = context;
+    
+    console.log('Starting daily data processing job:', schedule.timestamp);
+    
+    try {
+        // Get list of files to process
+        const files = await storage.list('raw-data', {
+            prefix: 'daily/'
+        });
+        
+        console.log(`Found ${files.length} files to process`);
+        
+        // Process files in batches
+        const batchSize = 10;
+        const batches = [];
+        
+        for (let i = 0; i < files.length; i += batchSize) {
+            batches.push(files.slice(i, i + batchSize));
+        }
+        
+        let totalProcessed = 0;
+        let totalErrors = 0;
+        
+        for (const batch of batches) {
+            const results = await Promise.allSettled(
+                batch.map(file => processDataFile(file.key))
+            );
+            
+            for (const result of results) {
+                if (result.status === 'fulfilled') {
+                    totalProcessed++;
+                } else {
+                    totalErrors++;
+                    console.error('Processing error:', result.reason);
+                }
+            }
+        }
+        
+        // Generate summary report
+        const reportData = {
+            jobId: `job_${Date.now()}`,
+            timestamp: new Date().toISOString(),
+            filesProcessed: totalProcessed,
+            errors: totalErrors,
+            totalFiles: files.length,
+            status: totalErrors === 0 ? 'success' : 'partial_success'
+        };
+        
+        await storage.upload(
+            'reports',
+            `daily/${reportData.jobId}.json`,
+            Buffer.from(JSON.stringify(reportData, null, 2))
+        );
+        
+        // Send completion event
+        await eventBroker.sendEvent('data.processing.completed', reportData);
+        
+        console.log(`Daily processing completed: ${totalProcessed} files processed, ${totalErrors} errors`);
+        
+    } catch (error) {
+        console.error('Daily processing job failed:', error);
+        
+        await eventBroker.sendEvent('data.processing.failed', {
+            error: error.message,
+            timestamp: new Date().toISOString()
+        });
+    }
+    
+    return { success: true };
+});
+
+// Process individual data file
+async function processDataFile(fileKey) {
+    try {
+        // Download raw data
+        const rawData = await storage.download('raw-data', fileKey);
+        const data = JSON.parse(rawData.toString());
+        
+        // Transform data
+        const transformedData = data.map(record => ({
+            id: record.id,
+            timestamp: new Date(record.timestamp).toISOString(),
+            value: parseFloat(record.value),
+            category: record.category?.toLowerCase() || 'unknown',
+            processed: true,
+            processingDate: new Date().toISOString()
+        }));
+        
+        // Filter valid records
+        const validData = transformedData.filter(record => 
+            record.value !== null && !isNaN(record.value)
+        );
+        
+        // Calculate statistics
+        const stats = {
+            totalRecords: data.length,
+            validRecords: validData.length,
+            invalidRecords: data.length - validData.length,
+            averageValue: validData.reduce((sum, r) => sum + r.value, 0) / validData.length,
+            minValue: Math.min(...validData.map(r => r.value)),
+            maxValue: Math.max(...validData.map(r => r.value))
+        };
+        
+        // Save processed data
+        const outputKey = fileKey.replace('raw-data/', 'processed-data/');
+        await storage.upload(
+            'processed-data',
+            outputKey,
+            Buffer.from(JSON.stringify({
+                metadata: {
+                    sourceFile: fileKey,
+                    processedAt: new Date().toISOString(),
+                    stats
+                },
+                data: validData
+            }, null, 2))
+        );
+        
+        // Clean up raw data (optional)
+        // await storage.delete('raw-data', fileKey);
+        
+        return stats;
+        
+    } catch (error) {
+        console.error(`Error processing ${fileKey}:`, error);
+        throw error;
+    }
+}
+
+// Weekly report generation (runs every Sunday at 6 AM)
+export const weeklyReportGenerator = scheduleHandler(async (context) => {
+    const { schedule } = context;
+    
+    try {
+        // Get all daily reports from the past week
+        const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+        const reports = await storage.list('reports', {
+            prefix: 'daily/'
+        });
+        
+        // Filter reports from the past week
+        const recentReports = [];
+        for (const report of reports) {
+            const data = await storage.download('reports', report.key);
+            const reportData = JSON.parse(data.toString());
+            
+            if (new Date(reportData.timestamp) >= weekAgo) {
+                recentReports.push(reportData);
+            }
+        }
+        
+        // Generate weekly summary
+        const weeklySummary = {
+            reportId: `weekly_${Date.now()}`,
+            period: {
+                start: weekAgo.toISOString(),
+                end: new Date().toISOString()
+            },
+            totalJobs: recentReports.length,
+            totalFilesProcessed: recentReports.reduce((sum, r) => sum + r.filesProcessed, 0),
+            totalErrors: recentReports.reduce((sum, r) => sum + r.errors, 0),
+            successfulJobs: recentReports.filter(r => r.status === 'success').length,
+            dailyReports: recentReports
+        };
+        
+        await storage.upload(
+            'reports',
+            `weekly/${weeklySummary.reportId}.json`,
+            Buffer.from(JSON.stringify(weeklySummary, null, 2))
+        );
+        
+        // Send email notification (pseudo-code)
+        await eventBroker.sendEvent('report.weekly.generated', {
+            reportId: weeklySummary.reportId,
+            summary: {
+                totalFiles: weeklySummary.totalFilesProcessed,
+                totalErrors: weeklySummary.totalErrors,
+                successRate: (weeklySummary.successfulJobs / weeklySummary.totalJobs * 100).toFixed(2)
+            }
+        });
+        
+        console.log('Weekly report generated:', weeklySummary.reportId);
+        
+    } catch (error) {
+        console.error('Weekly report generation failed:', error);
+    }
+    
+    return { success: true };
+});
+                </div>
+            </div>
+
+            <div class="info">
+                <strong>More Examples:</strong> These examples demonstrate different aspects of CloudNux. You can mix and match these patterns to build your own applications. Check the <a href="api.html">API Reference</a> for more detailed information about all available services and methods.
+            </div>
+        </div>
+    </div>
+</body>
+</html>

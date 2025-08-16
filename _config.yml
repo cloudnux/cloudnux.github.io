@@ -1,0 +1,16 @@
+title: CloudNux Documentation
+description: Documentation for CloudNux
+baseurl: ""
+url: ""
+
+markdown: kramdown
+highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - .git/
+  - .gitignore

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Started - CloudNux</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        .nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav a:hover, .nav a.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            margin-bottom: 3rem;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .section h3 {
+            color: #4a5568;
+            margin: 2rem 0 1rem 0;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: 'Monaco', 'Menlo', monospace;
+            overflow-x: auto;
+        }
+        
+        .step {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 5px;
+        }
+        
+        .step h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .info {
+            background: #ebf8ff;
+            border-left: 4px solid #3182ce;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+        
+        .warning {
+            background: #fff5f5;
+            border-left: 4px solid #e53e3e;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+        
+        .success {
+            background: #f0fff4;
+            border-left: 4px solid #38a169;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+        
+        ul, ol {
+            padding-left: 2rem;
+            margin: 1rem 0;
+        }
+        
+        li {
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Getting Started with CloudNux</h1>
+            <p>Your journey to multi-cloud development starts here</p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-container">
+                <a href="index.html">Overview</a>
+                <a href="sdk.html">SDK Documentation</a>
+                <a href="api.html">API Reference</a>
+                <a href="examples.html">Examples</a>
+                <a href="getting-started.html" class="active">Getting Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content">
+            <main class="main-content">
+                <section id="prerequisites" class="section">
+                    <h2>Prerequisites</h2>
+                    <p>Before you start using CloudNux, make sure you have the following:</p>
+                    <ul>
+                        <li>Node.js 22.0.0 or higher</li>
+                        <li>npm or yarn package manager</li>
+                        <li>Basic knowledge of TypeScript/JavaScript</li>
+                        <li>Familiarity with cloud computing concepts</li>
+                    </ul>
+                </section>
+
+                <section id="installation-guide" class="section">
+                    <h2>Installation Guide</h2>
+                    
+                    <div class="step">
+                        <h4>Step 1: Install the Core SDK</h4>
+                        <p>Install the CloudNux SDK package:</p>
+                        <div class="code-block">
+npm install @cloudnux/cloud-sdk
+# or
+yarn add @cloudnux/cloud-sdk
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <h4>Step 2: Choose Your Cloud Provider</h4>
+                        <p>Install the cloud provider package(s) you need:</p>
+                        <div class="code-block">
+# For local development
+npm install @cloudnux/local-cloud-provider
+
+# For AWS
+npm install @cloudnux/aws-cloud-provider
+
+# For Azure
+npm install @cloudnux/azure-cloud-provider
+
+# For Google Cloud Platform
+npm install @cloudnux/gcp-cloud-provider
+                        </div>
+                        
+                        <div class="info">
+                            <strong>Tip:</strong> Start with the local provider for development and testing before moving to production cloud providers.
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <h4>Step 3: Install Additional Utilities (Optional)</h4>
+                        <p>For advanced features, you might want to install additional packages:</p>
+                        <div class="code-block">
+# Utility functions
+npm install @cloudnux/utils
+
+# CLI tools (for project scaffolding)
+npm install -g @cloudnux/cli
+                        </div>
+                    </div>
+                </section>
+
+                <section id="first-app" class="section">
+                    <h2>Your First CloudNux Application</h2>
+                    
+                    <div class="step">
+                        <h4>Step 1: Initialize Your Project</h4>
+                        <p>Create a new project and initialize it:</p>
+                        <div class="code-block">
+mkdir my-cloudnux-app
+cd my-cloudnux-app
+npm init -y
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <h4>Step 2: Install Dependencies</h4>
+                        <div class="code-block">
+npm install @cloudnux/cloud-sdk @cloudnux/local-cloud-provider
+npm install -D typescript @types/node
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <h4>Step 3: Create Your First Function</h4>
+                        <p>Create a file called <code>index.ts</code>:</p>
+                        <div class="code-block">
+import { 
+    useCloudProvider, 
+    httpHandler, 
+    storage 
+} from '@cloudnux/cloud-sdk';
+import { LocalCloudProvider } from '@cloudnux/local-cloud-provider';
+
+// Configure the cloud provider
+useCloudProvider(new LocalCloudProvider());
+
+// Create your first HTTP function
+export const helloWorld = httpHandler(async (context) => {
+    const { request } = context;
+    
+    return {
+        statusCode: 200,
+        body: {
+            message: 'Hello from CloudNux!',
+            timestamp: new Date().toISOString(),
+            method: request.method,
+            path: request.path
+        },
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    };
+});
+
+// Create a function that uses storage
+export const saveData = httpHandler(async (context) => {
+    const { request } = context;
+    const { data } = request.body;
+    
+    try {
+        // Save data to storage
+        const key = `data-${Date.now()}.json`;
+        await storage.upload('my-bucket', key, Buffer.from(JSON.stringify(data)));
+        
+        return {
+            statusCode: 201,
+            body: {
+                message: 'Data saved successfully',
+                key: key
+            }
+        };
+    } catch (error) {
+        return {
+            statusCode: 500,
+            body: { error: 'Failed to save data' }
+        };
+    }
+});
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <h4>Step 4: Add TypeScript Configuration</h4>
+                        <p>Create a <code>tsconfig.json</code> file:</p>
+                        <div class="code-block">
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "lib": ["ES2022"],
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <h4>Step 5: Add Build Scripts</h4>
+                        <p>Update your <code>package.json</code> with build scripts:</p>
+                        <div class="code-block">
+{
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js"
+  }
+}
+                        </div>
+                    </div>
+                    
+                    <div class="success">
+                        <strong>Success!</strong> You've created your first CloudNux application. Run <code>npm run build</code> to compile it.
+                    </div>
+                </section>
+
+                <section id="development-workflow" class="section">
+                    <h2>Development Workflow</h2>
+                    
+                    <h3>1. Local Development</h3>
+                    <p>Start with the local cloud provider for development:</p>
+                    <div class="code-block">
+import { LocalCloudProvider } from '@cloudnux/local-cloud-provider';
+
+useCloudProvider(new LocalCloudProvider({
+    port: 3000,
+    storageDir: './local-storage'
+}));
+                    </div>
+                    
+                    <h3>2. Testing</h3>
+                    <p>Write tests for your functions:</p>
+                    <div class="code-block">
+import { helloWorld } from './index';
+
+test('hello world function', async () => {
+    const context = {
+        request: {
+            method: 'GET',
+            path: '/hello',
+            headers: {},
+            body: {}
+        }
+    };
+    
+    const response = await helloWorld(context);
+    expect(response.statusCode).toBe(200);
+    expect(response.body.message).toBe('Hello from CloudNux!');
+});
+                    </div>
+                    
+                    <h3>3. Deployment</h3>
+                    <p>Switch to a production cloud provider for deployment:</p>
+                    <div class="code-block">
+import { AWSCloudProvider } from '@cloudnux/aws-cloud-provider';
+
+// Production configuration
+useCloudProvider(new AWSCloudProvider({
+    region: 'us-east-1',
+    credentials: {
+        accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
+        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!
+    }
+}));
+                    </div>
+                </section>
+
+                <section id="next-steps" class="section">
+                    <h2>Next Steps</h2>
+                    <p>Now that you have CloudNux set up, here's what you can explore next:</p>
+                    
+                    <ol>
+                        <li><strong>Explore Services:</strong> Learn about all available services in the <a href="sdk.html">SDK Documentation</a></li>
+                        <li><strong>Check Examples:</strong> See real-world examples on the <a href="examples.html">Examples page</a></li>
+                        <li><strong>API Reference:</strong> Dive deep into the <a href="api.html">API Reference</a></li>
+                        <li><strong>Cloud Providers:</strong> Learn how to configure different cloud providers</li>
+                        <li><strong>Best Practices:</strong> Understand patterns for building scalable applications</li>
+                    </ol>
+                    
+                    <div class="info">
+                        <strong>Community:</strong> Join our community for support and discussions. Check out the GitHub repository for issues and contributions.
+                    </div>
+                </section>
+
+                <section id="troubleshooting" class="section">
+                    <h2>Common Issues</h2>
+                    
+                    <h3>Provider Not Set Error</h3>
+                    <div class="code-block">
+Error: Cloud provider is not defined. Please set a valid cloud provider using useProvider.
+                    </div>
+                    <p><strong>Solution:</strong> Make sure you call <code>useCloudProvider()</code> before using any services.</p>
+                    
+                    <h3>Module Import Errors</h3>
+                    <div class="warning">
+                        <strong>Issue:</strong> Cannot find module '@cloudnux/cloud-sdk'
+                    </div>
+                    <p><strong>Solution:</strong> Ensure the package is installed correctly and check your import statements.</p>
+                    
+                    <h3>TypeScript Errors</h3>
+                    <div class="info">
+                        <strong>Tip:</strong> CloudNux is fully typed. Make sure your TypeScript configuration is correct and you're using the exported types.
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

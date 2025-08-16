@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Reference - CloudNux</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        .nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav a:hover, .nav a.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+        }
+        
+        .sidebar li {
+            margin: 0.3rem 0;
+        }
+        
+        .sidebar a {
+            color: #666;
+            text-decoration: none;
+            padding: 0.3rem 0;
+            display: block;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar a:hover {
+            color: #667eea;
+            padding-left: 0.5rem;
+        }
+        
+        .sidebar .subsection {
+            margin-left: 1rem;
+            border-left: 2px solid #e2e8f0;
+            padding-left: 0.5rem;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .api-section {
+            margin-bottom: 4rem;
+        }
+        
+        .api-section h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #e2e8f0;
+            font-size: 2rem;
+        }
+        
+        .api-section h3 {
+            color: #4a5568;
+            margin: 2.5rem 0 1rem 0;
+            font-size: 1.5rem;
+        }
+        
+        .method {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .method-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .method-name {
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .method-type {
+            margin-left: auto;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: #667eea;
+            color: white;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: 'Monaco', 'Menlo', monospace;
+            overflow-x: auto;
+            font-size: 0.9rem;
+        }
+        
+        .parameters {
+            margin: 1.5rem 0;
+        }
+        
+        .parameters h5 {
+            color: #4a5568;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+        
+        .param {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 1rem;
+            margin: 0.8rem 0;
+        }
+        
+        .param-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .param-name {
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .param-type {
+            margin-left: 0.5rem;
+            padding: 0.2rem 0.5rem;
+            background: #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: #4a5568;
+        }
+        
+        .param-required {
+            margin-left: auto;
+            padding: 0.2rem 0.5rem;
+            background: #fed7d7;
+            color: #c53030;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        
+        .param-optional {
+            margin-left: auto;
+            padding: 0.2rem 0.5rem;
+            background: #c6f6d5;
+            color: #22543d;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        
+        .returns {
+            background: #ebf8ff;
+            border-left: 4px solid #3182ce;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+        
+        .throws {
+            background: #fff5f5;
+            border-left: 4px solid #e53e3e;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+        
+        .example {
+            margin: 1.5rem 0;
+        }
+        
+        .example h5 {
+            color: #4a5568;
+            margin-bottom: 0.8rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .content {
+                grid-template-columns: 250px 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CloudNux API Reference</h1>
+            <p>Complete API documentation for all CloudNux services</p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-container">
+                <a href="index.html">Overview</a>
+                <a href="sdk.html">SDK Documentation</a>
+                <a href="api.html" class="active">API Reference</a>
+                <a href="examples.html">Examples</a>
+                <a href="getting-started.html">Getting Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content">
+            <aside class="sidebar">
+                <h3>API Reference</h3>
+                <ul>
+                    <li><a href="#provider-management">Provider Management</a>
+                        <ul class="subsection">
+                            <li><a href="#useCloudProvider">useCloudProvider</a></li>
+                            <li><a href="#getCloudProvider">getCloudProvider</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#event-broker-api">Event Broker Service</a>
+                        <ul class="subsection">
+                            <li><a href="#sendEvent">sendEvent</a></li>
+                            <li><a href="#subscribe">subscribe</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#storage-api">Storage Service</a>
+                        <ul class="subsection">
+                            <li><a href="#upload">upload</a></li>
+                            <li><a href="#download">download</a></li>
+                            <li><a href="#delete">delete</a></li>
+                            <li><a href="#list">list</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#locations-api">Locations Service</a>
+                        <ul class="subsection">
+                            <li><a href="#searchPlaces">searchPlaces</a></li>
+                            <li><a href="#getPlaceDetails">getPlaceDetails</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#functions-api">Functions Service</a>
+                        <ul class="subsection">
+                            <li><a href="#httpHandler">httpHandler</a></li>
+                            <li><a href="#eventHandler">eventHandler</a></li>
+                            <li><a href="#scheduleHandler">scheduleHandler</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#types">TypeScript Types</a></li>
+                </ul>
+            </aside>
+
+            <main class="main-content">
+                <!-- Provider Management -->
+                <section id="provider-management" class="api-section">
+                    <h2>Provider Management</h2>
+                    <p>Functions for managing cloud provider instances in your application.</p>
+
+                    <div id="useCloudProvider" class="method">
+                        <div class="method-header">
+                            <div class="method-name">useCloudProvider</div>
+                            <div class="method-type">Function</div>
+                        </div>
+                        <p>Sets the cloud provider to be used by the SDK. This must be called before using any services.</p>
+
+                        <div class="parameters">
+                            <h5>Parameters</h5>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">cloudProvider</span>
+                                    <span class="param-type">CloudProvider</span>
+                                    <span class="param-required">required</span>
+                                </div>
+                                <p>The cloud provider instance to set (LocalCloudProvider, AWSCloudProvider, etc.)</p>
+                            </div>
+                        </div>
+
+                        <div class="returns">
+                            <strong>Returns:</strong> <code>void</code>
+                        </div>
+
+                        <div class="throws">
+                            <strong>Throws:</strong> Error if cloudProvider is null or undefined
+                        </div>
+
+                        <div class="example">
+                            <h5>Example</h5>
+                            <div class="code-block">
+import { useCloudProvider } from '@cloudnux/cloud-sdk';
+import { LocalCloudProvider } from '@cloudnux/local-cloud-provider';
+
+// Set local provider for development
+useCloudProvider(new LocalCloudProvider({
+    port: 3000,
+    storageDir: './local-storage'
+}));
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="getCloudProvider" class="method">
+                        <div class="method-header">
+                            <div class="method-name">getCloudProvider</div>
+                            <div class="method-type">Function</div>
+                        </div>
+                        <p>Retrieves the currently configured cloud provider instance.</p>
+
+                        <div class="returns">
+                            <strong>Returns:</strong> <code>CloudProvider</code> - The current cloud provider instance
+                        </div>
+
+                        <div class="throws">
+                            <strong>Throws:</strong> Error if no cloud provider has been set
+                        </div>
+
+                        <div class="example">
+                            <h5>Example</h5>
+                            <div class="code-block">
+import { getCloudProvider } from '@cloudnux/cloud-sdk';
+
+try {
+    const provider = getCloudProvider();
+    console.log('Current provider:', provider);
+} catch (error) {
+    console.error('No provider configured:', error.message);
+}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Event Broker Service -->
+                <section id="event-broker-api" class="api-section">
+                    <h2>Event Broker Service</h2>
+                    <p>Pub/sub messaging service for event-driven architecture across cloud providers.</p>
+
+                    <div id="sendEvent" class="method">
+                        <div class="method-header">
+                            <div class="method-name">eventBroker.sendEvent</div>
+                            <div class="method-type">Async Function</div>
+                        </div>
+                        <p>Publishes an event to the specified topic.</p>
+
+                        <div class="parameters">
+                            <h5>Parameters</h5>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">topic</span>
+                                    <span class="param-type">string</span>
+                                    <span class="param-required">required</span>
+                                </div>
+                                <p>The topic to publish the event to</p>
+                            </div>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">data</span>
+                                    <span class="param-type">any</span>
+                                    <span class="param-required">required</span>
+                                </div>
+                                <p>The event data to send</p>
+                            </div>
+                        </div>
+
+                        <div class="returns">
+                            <strong>Returns:</strong> <code>Promise&lt;void&gt;</code>
+                        </div>
+
+                        <div class="example">
+                            <h5>Example</h5>
+                            <div class="code-block">
+import { eventBroker } from '@cloudnux/cloud-sdk';
+
+// Send a user creation event
+await eventBroker.sendEvent('user.created', {
+    userId: '123',
+    email: 'user@example.com',
+    timestamp: new Date().toISOString()
+});
+
+// Send a system notification
+await eventBroker.sendEvent('system.notification', {
+    level: 'info',
+    message: 'System maintenance scheduled',
+    scheduledFor: '2024-01-01T02:00:00Z'
+});
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="subscribe" class="method">
+                        <div class="method-header">
+                            <div class="method-name">eventBroker.subscribe</div>
+                            <div class="method-type">Function</div>
+                        </div>
+                        <p>Subscribes to events on a specific topic.</p>
+
+                        <div class="parameters">
+                            <h5>Parameters</h5>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">topic</span>
+                                    <span class="param-type">string</span>
+                                    <span class="param-required">required</span>
+                                </div>
+                                <p>The topic to subscribe to</p>
+                            </div>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">handler</span>
+                                    <span class="param-type">function</span>
+                                    <span class="param-required">required</span>
+                                </div>
+                                <p>Callback function to handle incoming events</p>
+                            </div>
+                        </div>
+
+                        <div class="returns">
+                            <strong>Returns:</strong> <code>void</code>
+                        </div>
+
+                        <div class="example">
+                            <h5>Example</h5>
+                            <div class="code-block">
+import { eventBroker } from '@cloudnux/cloud-sdk';
+
+// Subscribe to user events
+eventBroker.subscribe('user.created', (event) => {
+    console.log('New user created:', event.data);
+    // Send welcome email, update analytics, etc.
+});
+
+// Subscribe to system events
+eventBroker.subscribe('system.*', (event) => {
+    console.log('System event:', event.type, event.data);
+    // Log system events, send alerts, etc.
+});
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Storage Service -->
+                <section id="storage-api" class="api-section">
+                    <h2>Storage Service</h2>
+                    <p>File storage operations that work across different cloud storage providers.</p>
+
+                    <div id="upload" class="method">
+                        <div class="method-header">
+                            <div class="method-name">storage.upload</div>
+                            <div class="method-type">Async Function</div>
+                        </div>
+                        <p>Uploads a file to the specified bucket and key.</p>
+
+                        <div class="parameters">
+                            <h5>Parameters</h5>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">bucket</span>
+                                    <span class="param-type">string</span>
+                                    <span class="param-required">required</span>
+                                </div>
+                                <p>The bucket name to upload to</p>
+                            </div>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">key</span>
+                                    <span class="param-type">string</span>
+                                    <span class="param-required">required</span>
+                                </div>
+                                <p>The file key/path within the bucket</p>
+                            </div>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">data</span>
+                                    <span class="param-type">Buffer</span>
+                                    <span class="param-required">required</span>
+                                </div>
+                                <p>The file data as a Buffer</p>
+                            </div>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">options</span>
+                                    <span class="param-type">StorageWriteOptions</span>
+                                    <span class="param-optional">optional</span>
+                                </div>
+                                <p>Upload options including contentType and metadata</p>
+                            </div>
+                        </div>
+
+                        <div class="returns">
+                            <strong>Returns:</strong> <code>Promise&lt;void&gt;</code>
+                        </div>
+
+                        <div class="example">
+                            <h5>Example</h5>
+                            <div class="code-block">
+import { storage } from '@cloudnux/cloud-sdk';
+
+// Upload a JSON file
+const data = { message: 'Hello World' };
+await storage.upload(
+    'my-bucket',
+    'data/hello.json',
+    Buffer.from(JSON.stringify(data)),
+    {
+        contentType: 'application/json',
+        metadata: {
+            author: 'user123',
+            version: '1.0'
+        }
+    }
+);
+
+// Upload an image file
+const imageBuffer = fs.readFileSync('image.jpg');
+await storage.upload(
+    'images',
+    'uploads/image.jpg',
+    imageBuffer,
+    {
+        contentType: 'image/jpeg'
+    }
+);
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="download" class="method">
+                        <div class="method-header">
+                            <div class="method-name">storage.download</div>
+                            <div class="method-type">Async Function</div>
+                        </div>
+                        <p>Downloads a file from storage.</p>
+
+                        <div class="parameters">
+                            <h5>Parameters</h5>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">bucket</span>
+                                    <span class="param-type">string</span>
+                                    <span class="param-required">required</span>
+                                </div>
+                                <p>The bucket name to download from</p>
+                            </div>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">key</span>
+                                    <span class="param-type">string</span>
+                                    <span class="param-required">required</span>
+                                </div>
+                                <p>The file key/path to download</p>
+                            </div>
+                        </div>
+
+                        <div class="returns">
+                            <strong>Returns:</strong> <code>Promise&lt;Buffer&gt;</code> - The file data
+                        </div>
+
+                        <div class="throws">
+                            <strong>Throws:</strong> Error if file doesn't exist or download fails
+                        </div>
+
+                        <div class="example">
+                            <h5>Example</h5>
+                            <div class="code-block">
+import { storage } from '@cloudnux/cloud-sdk';
+
+// Download and parse JSON file
+const buffer = await storage.download('my-bucket', 'data/hello.json');
+const data = JSON.parse(buffer.toString());
+console.log(data);
+
+// Download image file
+const imageBuffer = await storage.download('images', 'uploads/image.jpg');
+// Process image buffer...
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="delete" class="method">
+                        <div class="method-header">
+                            <div class="method-name">storage.delete</div>
+                            <div class="method-type">Async Function</div>
+                        </div>
+                        <p>Deletes a file from storage.</p>
+
+                        <div class="parameters">
+                            <h5>Parameters</h5>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">bucket</span>
+                                    <span class="param-type">string</span>
+                                    <span class="param-required">required</span>
+                                </div>
+                                <p>The bucket name</p>
+                            </div>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">key</span>
+                                    <span class="param-type">string</span>
+                                    <span class="param-required">required</span>
+                                </div>
+                                <p>The file key/path to delete</p>
+                            </div>
+                        </div>
+
+                        <div class="returns">
+                            <strong>Returns:</strong> <code>Promise&lt;void&gt;</code>
+                        </div>
+
+                        <div class="example">
+                            <h5>Example</h5>
+                            <div class="code-block">
+import { storage } from '@cloudnux/cloud-sdk';
+
+// Delete a file
+await storage.delete('my-bucket', 'data/old-file.json');
+
+// Delete multiple files
+const filesToDelete = ['file1.txt', 'file2.txt', 'file3.txt'];
+await Promise.all(
+    filesToDelete.map(file => storage.delete('my-bucket', file))
+);
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="list" class="method">
+                        <div class="method-header">
+                            <div class="method-name">storage.list</div>
+                            <div class="method-type">Async Function</div>
+                        </div>
+                        <p>Lists files in a bucket with optional filtering.</p>
+
+                        <div class="parameters">
+                            <h5>Parameters</h5>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">bucket</span>
+                                    <span class="param-type">string</span>
+                                    <span class="param-required">required</span>
+                                </div>
+                                <p>The bucket name</p>
+                            </div>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">options</span>
+                                    <span class="param-type">ListOptions</span>
+                                    <span class="param-optional">optional</span>
+                                </div>
+                                <p>Filtering options (prefix, maxKeys, etc.)</p>
+                            </div>
+                        </div>
+
+                        <div class="returns">
+                            <strong>Returns:</strong> <code>Promise&lt;FileInfo[]&gt;</code> - Array of file information objects
+                        </div>
+
+                        <div class="example">
+                            <h5>Example</h5>
+                            <div class="code-block">
+import { storage } from '@cloudnux/cloud-sdk';
+
+// List all files in bucket
+const allFiles = await storage.list('my-bucket');
+console.log('Total files:', allFiles.length);
+
+// List files with prefix
+const imageFiles = await storage.list('my-bucket', {
+    prefix: 'images/',
+    maxKeys: 100
+});
+
+// List recent files
+const recentFiles = await storage.list('my-bucket', {
+    prefix: 'logs/',
+    maxKeys: 50
+});
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Functions Service -->
+                <section id="functions-api" class="api-section">
+                    <h2>Functions Service</h2>
+                    <p>Serverless function handlers for different trigger types.</p>
+
+                    <div id="httpHandler" class="method">
+                        <div class="method-header">
+                            <div class="method-name">httpHandler</div>
+                            <div class="method-type">Higher-Order Function</div>
+                        </div>
+                        <p>Creates an HTTP function handler for REST APIs and webhooks.</p>
+
+                        <div class="parameters">
+                            <h5>Parameters</h5>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">handler</span>
+                                    <span class="param-type">function</span>
+                                    <span class="param-required">required</span>
+                                </div>
+                                <p>Async function that receives HttpFunctionContext and returns HTTPResponse</p>
+                            </div>
+                        </div>
+
+                        <div class="returns">
+                            <strong>Returns:</strong> <code>Function</code> - Configured HTTP handler function
+                        </div>
+
+                        <div class="example">
+                            <h5>Example</h5>
+                            <div class="code-block">
+import { httpHandler } from '@cloudnux/cloud-sdk';
+
+export const getUserProfile = httpHandler(async (context) => {
+    const { request } = context;
+    const userId = request.path.split('/').pop();
+    
+    if (!userId) {
+        return {
+            statusCode: 400,
+            body: { error: 'User ID is required' }
+        };
+    }
+    
+    try {
+        // Get user data from database
+        const user = await getUserById(userId);
+        
+        return {
+            statusCode: 200,
+            body: user,
+            headers: {
+                'Content-Type': 'application/json',
+                'Cache-Control': 'max-age=300'
+            }
+        };
+    } catch (error) {
+        return {
+            statusCode: 404,
+            body: { error: 'User not found' }
+        };
+    }
+});
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="eventHandler" class="method">
+                        <div class="method-header">
+                            <div class="method-name">eventHandler</div>
+                            <div class="method-type">Higher-Order Function</div>
+                        </div>
+                        <p>Creates an event-driven function handler.</p>
+
+                        <div class="parameters">
+                            <h5>Parameters</h5>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">handler</span>
+                                    <span class="param-type">function</span>
+                                    <span class="param-required">required</span>
+                                </div>
+                                <p>Async function that receives EventFunctionContext and returns EventResponse</p>
+                            </div>
+                        </div>
+
+                        <div class="returns">
+                            <strong>Returns:</strong> <code>Function</code> - Configured event handler function
+                        </div>
+
+                        <div class="example">
+                            <h5>Example</h5>
+                            <div class="code-block">
+import { eventHandler, storage, eventBroker } from '@cloudnux/cloud-sdk';
+
+export const processUserEvent = eventHandler(async (context) => {
+    const { event } = context;
+    
+    switch (event.type) {
+        case 'user.created':
+            // Send welcome email
+            await sendWelcomeEmail(event.data.email);
+            
+            // Create user profile
+            await storage.upload(
+                'user-profiles',
+                `${event.data.userId}.json`,
+                Buffer.from(JSON.stringify({
+                    ...event.data,
+                    createdAt: new Date().toISOString(),
+                    profileComplete: false
+                }))
+            );
+            break;
+            
+        case 'user.updated':
+            // Update user profile
+            const profile = await storage.download('user-profiles', `${event.data.userId}.json`);
+            const updatedProfile = { ...JSON.parse(profile.toString()), ...event.data };
+            await storage.upload('user-profiles', `${event.data.userId}.json`, Buffer.from(JSON.stringify(updatedProfile)));
+            break;
+            
+        default:
+            console.log('Unhandled event type:', event.type);
+    }
+    
+    return { processed: true, eventType: event.type };
+});
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="scheduleHandler" class="method">
+                        <div class="method-header">
+                            <div class="method-name">scheduleHandler</div>
+                            <div class="method-type">Higher-Order Function</div>
+                        </div>
+                        <p>Creates a scheduled function handler that runs on a schedule.</p>
+
+                        <div class="parameters">
+                            <h5>Parameters</h5>
+                            <div class="param">
+                                <div class="param-header">
+                                    <span class="param-name">handler</span>
+                                    <span class="param-type">function</span>
+                                    <span class="param-required">required</span>
+                                </div>
+                                <p>Async function that receives ScheduleFunctionContext</p>
+                            </div>
+                        </div>
+
+                        <div class="returns">
+                            <strong>Returns:</strong> <code>Function</code> - Configured schedule handler function
+                        </div>
+
+                        <div class="example">
+                            <h5>Example</h5>
+                            <div class="code-block">
+import { scheduleHandler, storage, eventBroker } from '@cloudnux/cloud-sdk';
+
+// Daily cleanup job
+export const dailyCleanup = scheduleHandler(async (context) => {
+    const { schedule } = context;
+    
+    console.log('Running daily cleanup at:', schedule.timestamp);
+    
+    try {
+        // Clean up old log files
+        const oldLogs = await storage.list('logs', {
+            prefix: 'daily/'
+        });
+        
+        const oneWeekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+        
+        for (const log of oldLogs) {
+            if (new Date(log.lastModified) < oneWeekAgo) {
+                await storage.delete('logs', log.key);
+            }
+        }
+        
+        // Send cleanup report
+        await eventBroker.sendEvent('system.cleanup.completed', {
+            filesDeleted: oldLogs.length,
+            timestamp: new Date().toISOString()
+        });
+        
+        return { success: true, filesDeleted: oldLogs.length };
+        
+    } catch (error) {
+        console.error('Cleanup failed:', error);
+        
+        await eventBroker.sendEvent('system.cleanup.failed', {
+            error: error.message,
+            timestamp: new Date().toISOString()
+        });
+        
+        return { success: false, error: error.message };
+    }
+});
+
+// Hourly health check
+export const healthCheck = scheduleHandler(async (context) => {
+    const { schedule } = context;
+    
+    // Check system health
+    const healthStatus = {
+        timestamp: schedule.timestamp,
+        status: 'healthy',
+        checks: {
+            storage: true,
+            eventBroker: true,
+            // Add more checks as needed
+        }
+    };
+    
+    await eventBroker.sendEvent('system.health', healthStatus);
+    
+    return healthStatus;
+});
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TypeScript Types -->
+                <section id="types" class="api-section">
+                    <h2>TypeScript Types</h2>
+                    <p>Complete type definitions for all CloudNux services and interfaces.</p>
+
+                    <div class="code-block">
+// Core Provider Types
+export interface CloudProvider {
+    eventBroker: EventBrokerService;
+    storage: StorageService;
+    locations: LocationService;
+    functions: FunctionService;
+}
+
+// Event Broker Types
+export interface EventBrokerService {
+    sendEvent(topic: string, data: any): Promise<void>;
+    subscribe(topic: string, handler: EventHandler): void;
+}
+
+export interface EventMessage {
+    type: string;
+    data: any;
+    timestamp: string;
+    id: string;
+}
+
+// Storage Types
+export interface StorageService {
+    upload(bucket: string, key: string, data: Buffer, options?: StorageWriteOptions): Promise<void>;
+    download(bucket: string, key: string): Promise<Buffer>;
+    delete(bucket: string, key: string): Promise<void>;
+    list(bucket: string, options?: ListOptions): Promise<FileInfo[]>;
+}
+
+export interface StorageWriteOptions {
+    contentType?: string;
+    metadata?: Record<string, string>;
+    cacheControl?: string;
+}
+
+export interface FileInfo {
+    key: string;
+    size: number;
+    lastModified: Date;
+    etag?: string;
+}
+
+// Function Context Types
+export interface HttpFunctionContext {
+    request: HTTPRequest;
+}
+
+export interface HTTPRequest {
+    method: string;
+    path: string;
+    query: Record<string, string>;
+    headers: Record<string, string>;
+    body: any;
+    auth?: HTTPAuth;
+}
+
+export interface HTTPResponse {
+    statusCode: number;
+    body: any;
+    headers?: Record<string, string>;
+}
+
+export interface EventFunctionContext {
+    event: EventRequest;
+}
+
+export interface EventRequest {
+    type: string;
+    data: any;
+    timestamp: string;
+}
+
+export interface ScheduleFunctionContext {
+    schedule: ScheduleRequest;
+}
+
+export interface ScheduleRequest {
+    timestamp: string;
+    scheduleName?: string;
+}
+
+// Location Service Types
+export interface LocationService {
+    searchPlaces(query: string, options: PlaceSearchOptions): Promise<PlaceSearchResult[]>;
+    getPlaceDetails(placeId: string): Promise<PlaceDetails>;
+}
+
+export interface PlaceSearchOptions {
+    location?: { lat: number; lng: number };
+    radius?: number;
+    type?: string;
+}
+
+export interface PlaceSearchResult {
+    placeId: string;
+    name: string;
+    address: string;
+    location: { lat: number; lng: number };
+    rating?: number;
+}
+
+export interface PlaceDetails extends PlaceSearchResult {
+    phone?: string;
+    website?: string;
+    hours?: string[];
+    photos?: string[];
+}
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

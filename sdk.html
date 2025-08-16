@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudNux SDK Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        .nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav a:hover, .nav a.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+        }
+        
+        .sidebar li {
+            margin: 0.5rem 0;
+        }
+        
+        .sidebar a {
+            color: #666;
+            text-decoration: none;
+            padding: 0.3rem 0;
+            display: block;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar a:hover {
+            color: #667eea;
+            background: #f8f9fa;
+            padding-left: 0.5rem;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            margin-bottom: 3rem;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .section h3 {
+            color: #4a5568;
+            margin: 2rem 0 1rem 0;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: 'Monaco', 'Menlo', monospace;
+            overflow-x: auto;
+        }
+        
+        .method {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+        
+        .method h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin: 0.2rem;
+        }
+        
+        .warning {
+            background: #fff5f5;
+            border-left: 4px solid #e53e3e;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+        
+        .info {
+            background: #ebf8ff;
+            border-left: 4px solid #3182ce;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        th, td {
+            text-align: left;
+            padding: 0.8rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        th {
+            background: #f7fafc;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CloudNux SDK Documentation</h1>
+            <p>Version 0.2.0 - Complete API Reference</p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-container">
+                <a href="index.html">Overview</a>
+                <a href="sdk.html" class="active">SDK Documentation</a>
+                <a href="api.html">API Reference</a>
+                <a href="examples.html">Examples</a>
+                <a href="getting-started.html">Getting Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content">
+            <aside class="sidebar">
+                <h3>Contents</h3>
+                <ul>
+                    <li><a href="#installation">Installation</a></li>
+                    <li><a href="#provider">Provider Management</a></li>
+                    <li><a href="#services">Services</a>
+                        <ul style="margin-left: 1rem;">
+                            <li><a href="#event-broker">Event Broker</a></li>
+                            <li><a href="#storage">Storage</a></li>
+                            <li><a href="#locations">Locations</a></li>
+                            <li><a href="#functions">Functions</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#types">TypeScript Types</a></li>
+                    <li><a href="#examples-section">Usage Examples</a></li>
+                </ul>
+            </aside>
+
+            <main class="main-content">
+                <section id="installation" class="section">
+                    <h2>Installation</h2>
+                    <p>Install the CloudNux SDK using npm or yarn:</p>
+                    
+                    <div class="code-block">
+npm install @cloudnux/cloud-sdk
+# or
+yarn add @cloudnux/cloud-sdk
+                    </div>
+                    
+                    <div class="info">
+                        <strong>Note:</strong> The SDK requires Node.js 22.0.0 or higher.
+                    </div>
+                </section>
+
+                <section id="provider" class="section">
+                    <h2>Provider Management</h2>
+                    <p>The CloudNux SDK uses a provider pattern to abstract different cloud services. You must configure a provider before using any services.</p>
+                    
+                    <div class="method">
+                        <h4>useCloudProvider(cloudProvider: CloudProvider)</h4>
+                        <p>Sets the cloud provider to be used by the SDK.</p>
+                        <div class="code-block">
+import { useCloudProvider } from '@cloudnux/cloud-sdk';
+import { LocalCloudProvider } from '@cloudnux/local-cloud-provider';
+import { AWSCloudProvider } from '@cloudnux/aws-cloud-provider';
+
+// For local development
+useCloudProvider(new LocalCloudProvider());
+
+// For AWS
+useCloudProvider(new AWSCloudProvider({
+    region: 'us-east-1',
+    // other AWS config
+}));
+                        </div>
+                    </div>
+                    
+                    <div class="method">
+                        <h4>getCloudProvider(): CloudProvider</h4>
+                        <p>Retrieves the current cloud provider instance.</p>
+                        <div class="code-block">
+import { getCloudProvider } from '@cloudnux/cloud-sdk';
+
+const provider = getCloudProvider();
+                        </div>
+                        
+                        <div class="warning">
+                            <strong>Warning:</strong> This function will throw an error if no provider has been set using <code>useCloudProvider</code>.
+                        </div>
+                    </div>
+                </section>
+
+                <section id="services" class="section">
+                    <h2>Services</h2>
+                    <p>The CloudNux SDK provides several services that work consistently across different cloud providers:</p>
+                </section>
+
+                <section id="event-broker" class="section">
+                    <h3>Event Broker Service</h3>
+                    <p>The Event Broker service provides pub/sub messaging capabilities across cloud providers.</p>
+                    
+                    <div class="code-block">
+import { eventBroker } from '@cloudnux/cloud-sdk';
+
+// Send an event
+await eventBroker.sendEvent('user.created', {
+    userId: '123',
+    email: 'user@example.com'
+});
+
+// Subscribe to events
+eventBroker.subscribe('user.created', (event) => {
+    console.log('User created:', event.data);
+});
+                    </div>
+                    
+                    <h4>Available Methods:</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Description</th>
+                                <th>Parameters</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>sendEvent</code></td>
+                                <td>Publishes an event to a topic</td>
+                                <td>topic: string, data: any</td>
+                            </tr>
+                            <tr>
+                                <td><code>subscribe</code></td>
+                                <td>Subscribes to events on a topic</td>
+                                <td>topic: string, handler: function</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="storage" class="section">
+                    <h3>Storage Service</h3>
+                    <p>The Storage service provides file storage operations that work across different cloud storage providers.</p>
+                    
+                    <div class="code-block">
+import { storage } from '@cloudnux/cloud-sdk';
+
+// Upload a file
+await storage.upload('bucket-name', 'file-key', fileData, {
+    contentType: 'application/json',
+    metadata: { author: 'user123' }
+});
+
+// Download a file
+const fileData = await storage.download('bucket-name', 'file-key');
+
+// Delete a file
+await storage.delete('bucket-name', 'file-key');
+
+// List files
+const files = await storage.list('bucket-name', { prefix: 'uploads/' });
+                    </div>
+                    
+                    <h4>Available Methods:</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Description</th>
+                                <th>Parameters</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>upload</code></td>
+                                <td>Uploads a file to storage</td>
+                                <td>bucket: string, key: string, data: Buffer, options?: StorageWriteOptions</td>
+                            </tr>
+                            <tr>
+                                <td><code>download</code></td>
+                                <td>Downloads a file from storage</td>
+                                <td>bucket: string, key: string</td>
+                            </tr>
+                            <tr>
+                                <td><code>delete</code></td>
+                                <td>Deletes a file from storage</td>
+                                <td>bucket: string, key: string</td>
+                            </tr>
+                            <tr>
+                                <td><code>list</code></td>
+                                <td>Lists files in a bucket</td>
+                                <td>bucket: string, options?: ListOptions</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="locations" class="section">
+                    <h3>Locations Service</h3>
+                    <p>The Locations service provides geolocation and place search capabilities.</p>
+                    
+                    <div class="code-block">
+import { locations } from '@cloudnux/cloud-sdk';
+
+// Search for places
+const places = await locations.searchPlaces('coffee shops', {
+    location: { lat: 40.7128, lng: -74.0060 },
+    radius: 1000
+});
+
+// Get place details
+const details = await locations.getPlaceDetails('place-id-123');
+                    </div>
+                    
+                    <h4>Available Methods:</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Description</th>
+                                <th>Parameters</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>searchPlaces</code></td>
+                                <td>Searches for places by query</td>
+                                <td>query: string, options: PlaceSearchOptions</td>
+                            </tr>
+                            <tr>
+                                <td><code>getPlaceDetails</code></td>
+                                <td>Gets detailed information about a place</td>
+                                <td>placeId: string</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="functions" class="section">
+                    <h3>Functions Service</h3>
+                    <p>The Functions service provides serverless function execution capabilities with different trigger types.</p>
+                    
+                    <div class="code-block">
+import { 
+    httpHandler,
+    eventHandler,
+    scheduleHandler
+} from '@cloudnux/cloud-sdk';
+
+// HTTP Function Handler
+export const myHttpFunction = httpHandler(async (context) => {
+    const { request } = context;
+    
+    return {
+        statusCode: 200,
+        body: { message: 'Hello World' },
+        headers: { 'Content-Type': 'application/json' }
+    };
+});
+
+// Event Function Handler
+export const myEventFunction = eventHandler(async (context) => {
+    const { event } = context;
+    console.log('Received event:', event);
+    
+    return { processed: true };
+});
+
+// Schedule Function Handler
+export const myScheduleFunction = scheduleHandler(async (context) => {
+    const { schedule } = context;
+    console.log('Scheduled execution:', schedule);
+    
+    // Perform scheduled task
+    return { success: true };
+});
+                    </div>
+                    
+                    <h4>Function Types:</h4>
+                    <div class="method">
+                        <h4>HTTP Functions <span class="badge">httpHandler</span></h4>
+                        <p>Handle HTTP requests and responses. Perfect for REST APIs and webhooks.</p>
+                    </div>
+                    
+                    <div class="method">
+                        <h4>Event Functions <span class="badge">eventHandler</span></h4>
+                        <p>Process events from the event broker or other cloud services.</p>
+                    </div>
+                    
+                    <div class="method">
+                        <h4>Schedule Functions <span class="badge">scheduleHandler</span></h4>
+                        <p>Execute code on a schedule using cron expressions or intervals.</p>
+                    </div>
+                </section>
+
+                <section id="types" class="section">
+                    <h2>TypeScript Types</h2>
+                    <p>The CloudNux SDK is fully typed with TypeScript. Here are the main types you'll work with:</p>
+                    
+                    <div class="code-block">
+// Core Provider Types
+import type {
+    CloudProvider,
+    EventBrokerService,
+    StorageService,
+    LocationService
+} from '@cloudnux/cloud-sdk';
+
+// HTTP Function Types
+import type {
+    HttpFunctionContext,
+    HTTPRequest,
+    HTTPResponse,
+    HTTPAuth
+} from '@cloudnux/cloud-sdk';
+
+// Event Function Types
+import type {
+    EventFunctionContext,
+    EventRequest,
+    EventResponse
+} from '@cloudnux/cloud-sdk';
+
+// Schedule Function Types
+import type {
+    ScheduleFunctionContext,
+    ScheduleRequest
+} from '@cloudnux/cloud-sdk';
+
+// Service Types
+import type {
+    EventMessage,
+    StorageWriteOptions,
+    PlaceSearchOptions,
+    PlaceSearchResult,
+    PlaceDetails
+} from '@cloudnux/cloud-sdk';
+                    </div>
+                </section>
+
+                <section id="examples-section" class="section">
+                    <h2>Usage Examples</h2>
+                    
+                    <h3>Complete Application Example</h3>
+                    <div class="code-block">
+import { 
+    useCloudProvider,
+    httpHandler,
+    eventHandler,
+    storage,
+    eventBroker
+} from '@cloudnux/cloud-sdk';
+import { LocalCloudProvider } from '@cloudnux/local-cloud-provider';
+
+// Initialize provider
+useCloudProvider(new LocalCloudProvider());
+
+// HTTP API endpoint
+export const uploadFile = httpHandler(async (context) => {
+    const { request } = context;
+    const { filename, data } = request.body;
+    
+    try {
+        // Upload file to storage
+        await storage.upload('uploads', filename, Buffer.from(data));
+        
+        // Send event notification
+        await eventBroker.sendEvent('file.uploaded', {
+            filename,
+            timestamp: new Date().toISOString()
+        });
+        
+        return {
+            statusCode: 200,
+            body: { message: 'File uploaded successfully', filename }
+        };
+    } catch (error) {
+        return {
+            statusCode: 500,
+            body: { error: 'Upload failed' }
+        };
+    }
+});
+
+// Event handler for file processing
+export const processFile = eventHandler(async (context) => {
+    const { event } = context;
+    
+    if (event.type === 'file.uploaded') {
+        const { filename } = event.data;
+        
+        // Download and process the file
+        const fileData = await storage.download('uploads', filename);
+        
+        // Process the file...
+        console.log(`Processing file: ${filename}`);
+        
+        // Send completion event
+        await eventBroker.sendEvent('file.processed', {
+            filename,
+            processedAt: new Date().toISOString()
+        });
+    }
+    
+    return { processed: true };
+});
+                    </div>
+                    
+                    <div class="info">
+                        <strong>Tip:</strong> Check out the <a href="examples.html">Examples page</a> for more comprehensive examples and use cases.
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
